@@ -1,0 +1,55 @@
+{
+  "name": "user-data-manager",
+  "version": "2.0.0",
+  "description": "Enhanced Node.js fundamentals and JSON data handling - Week 1 Backend Assessment with Advanced Features",
+  "main": "scripts/generateData.js",
+  "scripts": {
+    "generate": "node scripts/generateData.js",
+    "read": "node scripts/readData.js",
+    "add": "node scripts/addUser.js",
+    "start": "npm run generate && npm run read",
+    "test": "npm run generate && npm run read && npm run add && npm run read",
+    "clean": "rm -f data/users.json data/backups/*_backup.json",
+    "backup": "cp data/users.json data/backups/manual_backup_$(date +%Y%m%d_%H%M%S).json",
+    "validate": "node -e \"const data = require('./data/users.json'); console.log('✅ JSON is valid')\"",
+    "stats": "node -e \"const data = require('./data/users.json'); const users = data.users || data; console.log('📊 Users:', users.length, '| Departments:', [...new Set(users.map(u => u.department))].length)\"",
+    "reset": "npm run clean && npm run generate",
+    "demo": "npm run reset && npm run read && npm run add && npm run read",
+    "dev": "nodemon scripts/generateData.js",
+    "lint": "echo 'Linting would run here with ESLint'",
+    "format": "echo 'Code formatting would run here with Prettier'"
+  },
+  "keywords": [
+    "nodejs",
+    "json",
+    "file-system",
+    "backend",
+    "assessment",
+    "data-management",
+    "validation",
+    "analytics",
+    "performance",
+    "enhanced"
+  ],
+  "author": "Enhanced Student Developer <student@example.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/student/enhanced-user-data-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/student/enhanced-user-data-manager/issues"
+  },
+  "homepage": "https://github.com/student/enhanced-user-data-manager#readme",
+  "devDependencies": {},
+  "dependencies": {},
+  "config": {
+    "dataDir": "./data",
+    "backupDir": "./data/backups",
+    "maxBackups": 10
+  }
+}
